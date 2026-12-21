@@ -34,7 +34,7 @@ Weights: `font-medium` (500) for labels and buttons, `font-semibold` (600) for h
 
 ## Prose
 
-`prose-osseco` is defined in [`src/index.css`](../templates/src/index.css) with `@utility`. It styles descendant headings, paragraphs, lists, inline code, `pre`, tables, links, `strong`, `hr` and `blockquote` to match the scale above. Tables and code blocks scroll horizontally rather than widening the page, and long inline code wraps.
+`prose-osseco` is defined in [`src/index.css`](../templates/src/index.css) as a component class. It styles descendant headings, paragraphs, lists, inline code, `pre`, tables, links, `strong`, `hr` and `blockquote` to match the scale above. Tables and code blocks scroll horizontally rather than widening the page, and long inline code wraps.
 
 ```tsx
 <div className="prose-osseco">{/* markdown or JSX content */}</div>
