@@ -2,8 +2,7 @@ import { DocPage } from "@template/components/doc-page";
 import { MarkdownContent } from "@template/components/markdown-content";
 import { cn } from "@template/lib/utils";
 import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
-import type * as React from "react";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import {
   Link,
   Navigate,
@@ -43,10 +42,11 @@ export function DocRoute() {
   const doc = getDoc(slug);
   const navigate = useNavigate();
   const rewrite = useCallback((href: string) => rewriteDocHref(href, BASE), []);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   // Links rendered from Markdown are plain <a>; keep in-site ones in the router.
   const onClick = useCallback(
-    (event: React.MouseEvent) => {
+    (event: MouseEvent) => {
       const anchor = (event.target as HTMLElement).closest("a");
       if (
         !anchor ||
@@ -65,6 +65,13 @@ export function DocRoute() {
     },
     [navigate],
   );
+
+  useEffect(() => {
+    const element = contentRef.current;
+    if (!element) return;
+    element.addEventListener("click", onClick);
+    return () => element.removeEventListener("click", onClick);
+  }, [onClick]);
 
   if (!doc) return <Navigate to="/docs/principles" replace />;
 
@@ -91,9 +98,7 @@ export function DocRoute() {
         eyebrow={`Guide · ${String(index + 1).padStart(2, "0")}`}
         title={doc.title}
       >
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates clicks on the links inside to the router */}
-        {/* biome-ignore lint/a11y/useKeyWithClickEvents: the links inside stay keyboard-operable on their own */}
-        <div onClick={onClick}>
+        <div ref={contentRef}>
           <MarkdownContent markdown={doc.markdown} rewriteHref={rewrite} />
         </div>
         <footer className="flex flex-wrap items-center gap-3 border-t border-border pt-6 text-sm">
